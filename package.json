@@ -1,0 +1,22 @@
+{
+  "name": "knowledgehub",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Orniya/Nexus-Final-Project-Knowledge-Hub.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Orniya/Nexus-Final-Project-Knowledge-Hub/issues"
+  },
+  "homepage": "https://github.com/Orniya/Nexus-Final-Project-Knowledge-Hub#readme"
+}
