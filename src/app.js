@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
+import authRoutes from "./routes/auth.routes.js";
+import { errorHandler } from "./middleware/error.middleware.js";
 
 const app = express();
 
@@ -25,6 +27,8 @@ const limiter = rateLimit({
 
 app.use(limiter);
 
+app.use("/api/auth", authRoutes);
+
 // Basic API health check
 app.get("/", (req, res) => {
   res.status(200).json({
@@ -32,5 +36,8 @@ app.get("/", (req, res) => {
     message: "Welcome to KnowledgeHub API!",
   });
 });
+
+app.use(errorHandler);
+
 
 export default app;
