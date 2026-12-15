@@ -6,6 +6,7 @@ import authRoutes from "./routes/auth.routes.js";
 import { errorHandler } from "./middleware/error.middleware.js";
 import questionRoutes from "./routes/question.routes.js";
 import answerRoutes from "./routes/answer.routes.js";
+import commentRoutes from "./routes/comment.routes.js";
 
 const app = express();
 
@@ -32,6 +33,7 @@ app.use(limiter);
 app.use("/api/auth", authRoutes);
 app.use("/api/questions", questionRoutes);
 app.use("/api/questions", answerRoutes);
+app.use("/api", commentRoutes);
 
 // Basic API health check
 app.get("/", (req, res) => {
@@ -42,6 +44,7 @@ app.get("/", (req, res) => {
 });
 
 app.use(errorHandler);
+
 
 
 
