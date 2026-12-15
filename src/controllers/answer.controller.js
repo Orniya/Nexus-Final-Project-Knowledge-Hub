@@ -1,4 +1,7 @@
-import { createAnswer } from "../services/answer.service.js";
+import {
+  createAnswer,
+  getAnswersByQuestionId,
+} from "../services/answer.service.js";
 
 export const createAnswerController = async (req, res, next) => {
   try {
@@ -12,6 +15,23 @@ export const createAnswerController = async (req, res, next) => {
       success: true,
       message: "Answer created successfully.",
       data: answer,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+
+
+export const getAnswersByQuestionIdController = async (req, res, next) => {
+  try {
+    const answers = await getAnswersByQuestionId(req.params.questionId);
+
+    res.status(200).json({
+      success: true,
+      message: "Answers retrieved successfully.",
+      count: answers.length,
+      data: answers,
     });
   } catch (error) {
     next(error);

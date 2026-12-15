@@ -1,5 +1,8 @@
 import express from "express";
-import { createAnswerController } from "../controllers/answer.controller.js";
+import {
+  createAnswerController,
+  getAnswersByQuestionIdController,
+} from "../controllers/answer.controller.js";
 import { authenticate } from "../middleware/auth.middleware.js";
 import { validate } from "../middleware/validate.middleware.js";
 import { createAnswerSchema } from "../validators/answer.validator.js";
@@ -12,6 +15,11 @@ router.post(
   authenticate,
   validate(createAnswerSchema),
   createAnswerController
+);
+
+router.get(
+  "/:questionId/answers",
+  getAnswersByQuestionIdController
 );
 
 export default router;
