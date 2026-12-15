@@ -2,8 +2,10 @@ import express from "express";
 import {
   createQuestionController,
   getAllQuestionsController,
-} from "../controllers/question.controller.js";import { authenticate } from "../middleware/auth.middleware.js";
+  getQuestionByIdController,
+} from "../controllers/question.controller.js";
 import { validate } from "../middleware/validate.middleware.js";
+import { authenticate } from "../middleware/auth.middleware.js";
 import { createQuestionSchema } from "../validators/question.validator.js";
 
 const router = express.Router();
@@ -18,5 +20,7 @@ router.post(
 
 // GET /api/questions
 router.get("/", getAllQuestionsController);
+// GET /api/questions/:id
+router.get("/:id", getQuestionByIdController);
 
 export default router;
