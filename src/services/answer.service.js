@@ -114,3 +114,43 @@ export const updateAnswer = async (answerId, authorId, content) => {
 
   return updatedAnswer;
 };
+
+export const deleteAnswer = async (answerId, authorId) => {
+  const id = Number(answerId);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    const error = new Error("Invalid answer ID.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const answer = await prisma.answer.findUnique({
+    where: { id },
+  });
+
+  if (!answer) {
+    const error = new Error("Answer not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  if (answer.authorId !== authorId) {
+    const error = new Error("You can only delete your own answers.");
+    error.statusCode = 403;
+    throw error;
+  }
+
+  await prisma.$transaction([
+    prisma.comment.deleteMany({
+      where: { answerId: id },
+    }),
+    prisma.answerVote.deleteMany({
+      where: { answerId: id },
+    }),
+    prisma.answer.delete({
+      where: { id },
+    }),
+  ]);
+
+  return answer;
+};

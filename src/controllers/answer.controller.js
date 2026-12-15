@@ -2,6 +2,7 @@ import {
   createAnswer,
   getAnswersByQuestionId,
   updateAnswer,
+  deleteAnswer,
 } from "../services/answer.service.js";
 
 export const createAnswerController = async (req, res, next) => {
@@ -51,6 +52,21 @@ export const updateAnswerController = async (req, res, next) => {
       success: true,
       message: "Answer updated successfully.",
       data: answer,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+export const deleteAnswerController = async (req, res, next) => {
+  try {
+    await deleteAnswer(
+      req.params.answerId,
+      req.user.userId
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Answer deleted successfully.",
     });
   } catch (error) {
     next(error);

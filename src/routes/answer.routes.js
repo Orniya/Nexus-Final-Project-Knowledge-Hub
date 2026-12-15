@@ -3,6 +3,7 @@ import {
   createAnswerController,
   getAnswersByQuestionIdController,
   updateAnswerController,
+  deleteAnswerController,
 } from "../controllers/answer.controller.js";
 import { authenticate } from "../middleware/auth.middleware.js";
 import { validate } from "../middleware/validate.middleware.js";
@@ -31,6 +32,12 @@ router.patch(
   authenticate,
   validate(updateAnswerSchema),
   updateAnswerController
+);
+
+router.delete(
+  "/:questionId/answers/:answerId",
+  authenticate,
+  deleteAnswerController
 );
 
 export default router;
