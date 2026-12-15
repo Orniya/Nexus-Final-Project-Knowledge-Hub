@@ -20,7 +20,12 @@ const app = express();
 app.use(helmet());
 
 // Allow cross-origin requests
-app.use(cors());
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || "http://localhost:3000",
+    credentials: true,
+  })
+);
 
 // Parse incoming JSON requests
 app.use(express.json());
@@ -34,9 +39,18 @@ const limiter = rateLimit({
   },
 });
 
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  message: {
+    success: false,
+    message: "Too many authentication attempts. Please try again later.",
+  },
+});
+
 app.use(limiter);
 
-app.use("/api/auth", authRoutes);
+app.use("/api/auth", authLimiter, authRoutes);
 app.use("/api/questions", questionRoutes);
 app.use("/api/questions", answerRoutes);
 app.use("/api", commentRoutes);
