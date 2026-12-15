@@ -7,6 +7,7 @@ import { errorHandler } from "./middleware/error.middleware.js";
 import questionRoutes from "./routes/question.routes.js";
 import answerRoutes from "./routes/answer.routes.js";
 import commentRoutes from "./routes/comment.routes.js";
+import voteRoutes from "./routes/vote.routes.js";
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/questions", questionRoutes);
 app.use("/api/questions", answerRoutes);
 app.use("/api", commentRoutes);
+app.use("/api", voteRoutes);
 
 // Basic API health check
 app.get("/", (req, res) => {
