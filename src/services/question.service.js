@@ -19,3 +19,23 @@ export const createQuestion = async ({ title, content, authorId }) => {
 
   return question;
 };
+
+
+export const getAllQuestions = async () => {
+  const questions = await prisma.question.findMany({
+    include: {
+      author: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
+
+  return questions;
+};
+

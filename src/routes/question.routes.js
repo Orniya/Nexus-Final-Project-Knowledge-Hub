@@ -1,6 +1,8 @@
 import express from "express";
-import { createQuestionController } from "../controllers/question.controller.js";
-import { authenticate } from "../middleware/auth.middleware.js";
+import {
+  createQuestionController,
+  getAllQuestionsController,
+} from "../controllers/question.controller.js";import { authenticate } from "../middleware/auth.middleware.js";
 import { validate } from "../middleware/validate.middleware.js";
 import { createQuestionSchema } from "../validators/question.validator.js";
 
@@ -13,5 +15,8 @@ router.post(
   validate(createQuestionSchema),
   createQuestionController
 );
+
+// GET /api/questions
+router.get("/", getAllQuestionsController);
 
 export default router;
