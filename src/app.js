@@ -8,6 +8,7 @@ import questionRoutes from "./routes/question.routes.js";
 import answerRoutes from "./routes/answer.routes.js";
 import commentRoutes from "./routes/comment.routes.js";
 import voteRoutes from "./routes/vote.routes.js";
+import tagRoutes from "./routes/tag.routes.js";
 
 const app = express();
 
@@ -36,6 +37,7 @@ app.use("/api/questions", questionRoutes);
 app.use("/api/questions", answerRoutes);
 app.use("/api", commentRoutes);
 app.use("/api", voteRoutes);
+app.use("/api/tags", tagRoutes);
 
 // Basic API health check
 app.get("/", (req, res) => {

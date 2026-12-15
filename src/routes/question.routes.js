@@ -13,6 +13,9 @@ import {
   createQuestionSchema,
   updateQuestionSchema,
 } from "../validators/question.validator.js";
+
+import { attachTagsController } from "../controllers/tag.controller.js";
+import { attachTagsSchema } from "../validators/tag.validator.js";
 const router = express.Router();
 
 // POST /api/questions
@@ -41,5 +44,12 @@ router.delete(
   "/:id",
   authenticate,
   deleteQuestionController
+);
+
+router.post(
+  "/:questionId/tags",
+  authenticate,
+  validate(attachTagsSchema),
+  attachTagsController
 );
 export default router;
