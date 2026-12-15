@@ -3,6 +3,7 @@ import {
   getAllQuestions,
   getQuestionById,
   updateQuestion,
+  deleteQuestion,
 } from "../services/question.service.js";
 
 
@@ -64,6 +65,18 @@ export const updateQuestionController = async (req, res, next) => {
       success: true,
       message: "Question updated successfully.",
       data: updatedQuestion,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+export const deleteQuestionController = async (req, res, next) => {
+  try {
+    await deleteQuestion(req.params.id, req.user.userId);
+
+    res.status(200).json({
+      success: true,
+      message: "Question deleted successfully.",
     });
   } catch (error) {
     next(error);

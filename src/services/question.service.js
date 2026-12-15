@@ -115,3 +115,67 @@ export const updateQuestion = async (questionId, authorId, data) => {
 
   return updatedQuestion;
 };
+
+export const deleteQuestion = async (questionId, authorId) => {
+  const id = Number(questionId);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    const error = new Error("Invalid question ID.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const question = await prisma.question.findUnique({
+    where: { id },
+  });
+
+  if (!question) {
+    const error = new Error("Question not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  if (question.authorId !== authorId) {
+    const error = new Error("You can only delete your own questions.");
+    error.statusCode = 403;
+    throw error;
+  }
+
+  await prisma.$transaction(async (tx) => {
+    const answers = await tx.answer.findMany({
+      where: { questionId: id },
+      select: { id: true },
+    });
+
+    const answerIds = answers.map((answer) => answer.id);
+
+    await tx.comment.deleteMany({
+      where: {
+        OR: [
+          { questionId: id },
+          { answerId: { in: answerIds } },
+        ],
+      },
+    });
+
+    await tx.answerVote.deleteMany({
+      where: {
+        answerId: { in: answerIds },
+      },
+    });
+
+    await tx.answer.deleteMany({
+      where: { questionId: id },
+    });
+
+    await tx.questionVote.deleteMany({
+      where: { questionId: id },
+    });
+
+    await tx.question.delete({
+      where: { id },
+    });
+  });
+
+  return question;
+};
