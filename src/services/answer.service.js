@@ -154,3 +154,69 @@ export const deleteAnswer = async (answerId, authorId) => {
 
   return answer;
 };
+
+export const acceptAnswer = async (questionId, answerId, userId) => {
+  const qId = Number(questionId);
+  const aId = Number(answerId);
+
+  if (
+    !Number.isInteger(qId) || qId <= 0 ||
+    !Number.isInteger(aId) || aId <= 0
+  ) {
+    const error = new Error("Invalid question or answer ID.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const question = await prisma.question.findUnique({
+    where: { id: qId },
+  });
+
+  if (!question) {
+    const error = new Error("Question not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  if (question.authorId !== userId) {
+    const error = new Error("Only the question owner can accept an answer.");
+    error.statusCode = 403;
+    throw error;
+  }
+
+  const answer = await prisma.answer.findFirst({
+    where: {
+      id: aId,
+      questionId: qId,
+    },
+  });
+
+  if (!answer) {
+    const error = new Error("Answer not found for this question.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  await prisma.$transaction([
+    prisma.answer.updateMany({
+      where: { questionId: qId },
+      data: { isAccepted: false },
+    }),
+    prisma.answer.update({
+      where: { id: aId },
+      data: { isAccepted: true },
+    }),
+  ]);
+
+  return await prisma.answer.findUnique({
+    where: { id: aId },
+    include: {
+      author: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
+    },
+  });
+};

@@ -3,6 +3,7 @@ import {
   getAnswersByQuestionId,
   updateAnswer,
   deleteAnswer,
+  acceptAnswer,
 } from "../services/answer.service.js";
 
 export const createAnswerController = async (req, res, next) => {
@@ -67,6 +68,24 @@ export const deleteAnswerController = async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: "Answer deleted successfully.",
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const acceptAnswerController = async (req, res, next) => {
+  try {
+    const answer = await acceptAnswer(
+      req.params.questionId,
+      req.params.answerId,
+      req.user.userId
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Answer accepted successfully.",
+      data: answer,
     });
   } catch (error) {
     next(error);
