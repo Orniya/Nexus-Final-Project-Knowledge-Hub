@@ -1,6 +1,7 @@
 import {
   createAnswer,
   getAnswersByQuestionId,
+  updateAnswer,
 } from "../services/answer.service.js";
 
 export const createAnswerController = async (req, res, next) => {
@@ -32,6 +33,24 @@ export const getAnswersByQuestionIdController = async (req, res, next) => {
       message: "Answers retrieved successfully.",
       count: answers.length,
       data: answers,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateAnswerController = async (req, res, next) => {
+  try {
+    const answer = await updateAnswer(
+      req.params.answerId,
+      req.user.userId,
+      req.body.content
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Answer updated successfully.",
+      data: answer,
     });
   } catch (error) {
     next(error);
