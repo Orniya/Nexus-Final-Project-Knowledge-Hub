@@ -5,6 +5,7 @@ import { rateLimit } from "express-rate-limit";
 import authRoutes from "./routes/auth.routes.js";
 import { errorHandler } from "./middleware/error.middleware.js";
 import questionRoutes from "./routes/question.routes.js";
+import answerRoutes from "./routes/answer.routes.js";
 
 const app = express();
 
@@ -30,6 +31,7 @@ app.use(limiter);
 
 app.use("/api/auth", authRoutes);
 app.use("/api/questions", questionRoutes);
+app.use("/api/questions", answerRoutes);
 
 // Basic API health check
 app.get("/", (req, res) => {
