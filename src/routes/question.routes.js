@@ -3,11 +3,14 @@ import {
   createQuestionController,
   getAllQuestionsController,
   getQuestionByIdController,
+  updateQuestionController,
 } from "../controllers/question.controller.js";
 import { validate } from "../middleware/validate.middleware.js";
 import { authenticate } from "../middleware/auth.middleware.js";
-import { createQuestionSchema } from "../validators/question.validator.js";
-
+import {
+  createQuestionSchema,
+  updateQuestionSchema,
+} from "../validators/question.validator.js";
 const router = express.Router();
 
 // POST /api/questions
@@ -22,5 +25,13 @@ router.post(
 router.get("/", getAllQuestionsController);
 // GET /api/questions/:id
 router.get("/:id", getQuestionByIdController);
+
+// PATCH /api/questions/:id
+router.patch(
+  "/:id",
+  authenticate,
+  validate(updateQuestionSchema),
+  updateQuestionController
+);
 
 export default router;

@@ -73,3 +73,45 @@ export const getQuestionById = async (questionId) => {
 
   return question;
 };
+
+
+export const updateQuestion = async (questionId, authorId, data) => {
+  const id = Number(questionId);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    const error = new Error("Invalid question ID.");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const existingQuestion = await prisma.question.findUnique({
+    where: { id },
+  });
+
+  if (!existingQuestion) {
+    const error = new Error("Question not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  if (existingQuestion.authorId !== authorId) {
+    const error = new Error("You can only update your own questions.");
+    error.statusCode = 403;
+    throw error;
+  }
+
+  const updatedQuestion = await prisma.question.update({
+    where: { id },
+    data,
+    include: {
+      author: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
+    },
+  });
+
+  return updatedQuestion;
+};

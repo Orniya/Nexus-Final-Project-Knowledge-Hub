@@ -2,6 +2,7 @@ import {
   createQuestion,
   getAllQuestions,
   getQuestionById,
+  updateQuestion,
 } from "../services/question.service.js";
 
 
@@ -45,6 +46,24 @@ export const getQuestionByIdController = async (req, res, next) => {
       success: true,
       message: "Question retrieved successfully.",
       data: question,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateQuestionController = async (req, res, next) => {
+  try {
+    const updatedQuestion = await updateQuestion(
+      req.params.id,
+      req.user.userId,
+      req.body
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Question updated successfully.",
+      data: updatedQuestion,
     });
   } catch (error) {
     next(error);
