@@ -7,15 +7,19 @@ import {
   deleteQuestionController,
 } from "../controllers/question.controller.js";
 
-import { validate } from "../middleware/validate.middleware.js";
+import { validate, validateQuery} from "../middleware/validate.middleware.js";
 import { authenticate } from "../middleware/auth.middleware.js";
 import {
   createQuestionSchema,
   updateQuestionSchema,
+  questionQuerySchema
 } from "../validators/question.validator.js";
 
 import { attachTagsController } from "../controllers/tag.controller.js";
 import { attachTagsSchema } from "../validators/tag.validator.js";
+
+
+
 const router = express.Router();
 
 // POST /api/questions
@@ -27,7 +31,11 @@ router.post(
 );
 
 // GET /api/questions
-router.get("/", getAllQuestionsController);
+router.get(
+  "/",
+  validateQuery(questionQuerySchema),
+  getAllQuestionsController
+);
 // GET /api/questions/:id
 router.get("/:id", getQuestionByIdController);
 

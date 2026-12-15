@@ -26,13 +26,13 @@ export const createQuestionController = async (req, res, next) => {
 
 export const getAllQuestionsController = async (req, res, next) => {
   try {
-    const questions = await getAllQuestions();
+    const result = await getAllQuestions(req.validatedQuery);
 
-    return res.status(200).json({
+    res.status(200).json({
       success: true,
       message: "Questions retrieved successfully.",
-      count: questions.length,
-      data: questions,
+      data: result.questions,
+      pagination: result.pagination,
     });
   } catch (error) {
     next(error);

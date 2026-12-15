@@ -20,23 +20,83 @@ export const createQuestion = async ({ title, content, authorId }) => {
   return question;
 };
 
+export const getAllQuestions = async ({
+  search,
+  page,
+  limit,
+  sort,
+}) => {
+  const skip = (page - 1) * limit;
 
-export const getAllQuestions = async () => {
-  const questions = await prisma.question.findMany({
-    include: {
-      author: {
-        select: {
-          id: true,
-          name: true,
+  const where = {};
+
+  // Search by title or content
+  if (search) {
+    where.OR = [
+      {
+        title: {
+          contains: search,
+          mode: "insensitive",
         },
       },
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
-  });
+      {
+        content: {
+          contains: search,
+          mode: "insensitive",
+        },
+      },
+    ];
+  }
 
-  return questions;
+  // Filter unanswered questions
+  if (sort === "unanswered") {
+    where.answers = {
+      none: {},
+    };
+  }
+
+  // Determine sorting
+  let orderBy = { createdAt: "desc" };
+
+  if (sort === "popular") {
+    orderBy = { votes: { _count: "desc" } };
+  }
+
+  const [questions, totalQuestions] = await Promise.all([
+    prisma.question.findMany({
+      where,
+      skip,
+      take: limit,
+      orderBy,
+      include: {
+        author: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+        tags: true,
+        _count: {
+          select: {
+            votes: true,
+            answers: true,
+          },
+        },
+      },
+    }),
+
+    prisma.question.count({ where }),
+  ]);
+
+  return {
+    questions,
+    pagination: {
+      totalQuestions,
+      currentPage: page,
+      totalPages: Math.ceil(totalQuestions / limit),
+      pageSize: limit,
+    },
+  };
 };
 
 export const getQuestionById = async (questionId) => {
@@ -179,3 +239,5 @@ export const deleteQuestion = async (questionId, authorId) => {
 
   return question;
 };
+
+

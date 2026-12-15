@@ -30,3 +30,13 @@ export const updateQuestionSchema = z.object({
 }).refine((data) => Object.keys(data).length > 0, {
   message: "At least one field must be provided.",
 });
+
+export const questionQuerySchema = z.object({
+  search: z.string().trim().optional(),
+
+  page: z.coerce.number().int().positive().default(1),
+
+  limit: z.coerce.number().int().positive().max(50).default(10),
+
+  sort: z.enum(["newest", "popular", "unanswered"]).default("newest"),
+});
