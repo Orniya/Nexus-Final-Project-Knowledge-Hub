@@ -4,6 +4,7 @@ import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
 import authRoutes from "./routes/auth.routes.js";
 import { errorHandler } from "./middleware/error.middleware.js";
+import questionRoutes from "./routes/question.routes.js";
 
 const app = express();
 
@@ -28,6 +29,7 @@ const limiter = rateLimit({
 app.use(limiter);
 
 app.use("/api/auth", authRoutes);
+app.use("/api/questions", questionRoutes);
 
 // Basic API health check
 app.get("/", (req, res) => {
@@ -38,6 +40,7 @@ app.get("/", (req, res) => {
 });
 
 app.use(errorHandler);
+
 
 
 export default app;
