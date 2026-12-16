@@ -4,6 +4,8 @@ KnowledgeHub is a RESTful Question and Answer Platform API inspired by platforms
 
 The platform includes authentication, role-based access control, resource ownership, data validation, and API documentation.
 
+## To explore the Deployed Version: [https://knowledgehub-api-8wb7.onrender.com/](https://knowledgehub-api-8wb7.onrender.com/)
+
 ## Features
 
 ### 1. Authentication and Authorization
