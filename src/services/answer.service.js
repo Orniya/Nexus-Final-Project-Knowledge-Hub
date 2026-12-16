@@ -1,5 +1,6 @@
 import prisma from "../config/prisma.js";
 
+
 export const createAnswer = async (questionId, authorId, content) => {
   const id = Number(questionId);
 
@@ -74,21 +75,30 @@ export const getAnswersByQuestionId = async (questionId) => {
 
   return answers;
 };
-export const updateAnswer = async (answerId, authorId, content) => {
-  const id = Number(answerId);
 
-  if (!Number.isInteger(id) || id <= 0) {
-    const error = new Error("Invalid answer ID.");
+
+export const updateAnswer = async (questionId, answerId, authorId, content) => {
+  const qId = Number(questionId);
+  const aId = Number(answerId);
+
+  if (
+    !Number.isInteger(qId) || qId <= 0 ||
+    !Number.isInteger(aId) || aId <= 0
+  ) {
+    const error = new Error("Invalid question or answer ID.");
     error.statusCode = 400;
     throw error;
   }
 
-  const answer = await prisma.answer.findUnique({
-    where: { id },
+  const answer = await prisma.answer.findFirst({
+    where: {
+      id: aId,
+      questionId: qId,
+    },
   });
 
   if (!answer) {
-    const error = new Error("Answer not found.");
+    const error = new Error("Answer not found for this question.");
     error.statusCode = 404;
     throw error;
   }
@@ -99,8 +109,8 @@ export const updateAnswer = async (answerId, authorId, content) => {
     throw error;
   }
 
-  const updatedAnswer = await prisma.answer.update({
-    where: { id },
+  return await prisma.answer.update({
+    where: { id: aId },
     data: { content },
     include: {
       author: {
@@ -111,25 +121,30 @@ export const updateAnswer = async (answerId, authorId, content) => {
       },
     },
   });
-
-  return updatedAnswer;
 };
 
-export const deleteAnswer = async (answerId, authorId) => {
-  const id = Number(answerId);
+export const deleteAnswer = async (questionId, answerId, authorId) => {
+  const qId = Number(questionId);
+  const aId = Number(answerId);
 
-  if (!Number.isInteger(id) || id <= 0) {
-    const error = new Error("Invalid answer ID.");
+  if (
+    !Number.isInteger(qId) || qId <= 0 ||
+    !Number.isInteger(aId) || aId <= 0
+  ) {
+    const error = new Error("Invalid question or answer ID.");
     error.statusCode = 400;
     throw error;
   }
 
-  const answer = await prisma.answer.findUnique({
-    where: { id },
+  const answer = await prisma.answer.findFirst({
+    where: {
+      id: aId,
+      questionId: qId,
+    },
   });
 
   if (!answer) {
-    const error = new Error("Answer not found.");
+    const error = new Error("Answer not found for this question.");
     error.statusCode = 404;
     throw error;
   }
@@ -142,13 +157,13 @@ export const deleteAnswer = async (answerId, authorId) => {
 
   await prisma.$transaction([
     prisma.comment.deleteMany({
-      where: { answerId: id },
+      where: { answerId: aId },
     }),
     prisma.answerVote.deleteMany({
-      where: { answerId: id },
+      where: { answerId: aId },
     }),
     prisma.answer.delete({
-      where: { id },
+      where: { id: aId },
     }),
   ]);
 

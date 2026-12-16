@@ -11,7 +11,7 @@ export const createAnswerController = async (req, res, next) => {
     const answer = await createAnswer(
       req.params.questionId,
       req.user.userId,
-      req.body.content
+      req.body.content,
     );
 
     res.status(201).json({
@@ -23,8 +23,6 @@ export const createAnswerController = async (req, res, next) => {
     next(error);
   }
 };
-
-
 
 export const getAnswersByQuestionIdController = async (req, res, next) => {
   try {
@@ -44,9 +42,10 @@ export const getAnswersByQuestionIdController = async (req, res, next) => {
 export const updateAnswerController = async (req, res, next) => {
   try {
     const answer = await updateAnswer(
+      req.params.questionId,
       req.params.answerId,
       req.user.userId,
-      req.body.content
+      req.body.content,
     );
 
     res.status(200).json({
@@ -61,8 +60,9 @@ export const updateAnswerController = async (req, res, next) => {
 export const deleteAnswerController = async (req, res, next) => {
   try {
     await deleteAnswer(
+      req.params.questionId,
       req.params.answerId,
-      req.user.userId
+      req.user.userId,
     );
 
     res.status(200).json({
@@ -79,7 +79,7 @@ export const acceptAnswerController = async (req, res, next) => {
     const answer = await acceptAnswer(
       req.params.questionId,
       req.params.answerId,
-      req.user.userId
+      req.user.userId,
     );
 
     res.status(200).json({
