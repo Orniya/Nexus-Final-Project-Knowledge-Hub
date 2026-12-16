@@ -16,8 +16,9 @@ export const authenticate = (req, res, next) => {
     // Extract the token
     const token = authHeader.split(" ")[1];
 
-    // Verify the token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, {
+      algorithms: ["HS256"],
+    });
 
     // Attach authenticated user information to the request
     req.user = decoded;
