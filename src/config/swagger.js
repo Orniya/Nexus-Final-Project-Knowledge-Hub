@@ -10,11 +10,15 @@ const options = {
         "REST API documentation for KnowledgeHub — a Question and Answer Platform.",
     },
     servers: [
-      {
-        url: "http://localhost:5000",
-        description: "Local development server",
-      },
-    ],
+  {
+    url: "https://knowledgehub-api-8wb7.onrender.com",
+    description: "Production server",
+  },
+  {
+    url: "http://localhost:5000",
+    description: "Local development server",
+  },
+],
     components: {
       securitySchemes: {
         bearerAuth: {
